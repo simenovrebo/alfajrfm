@@ -3,7 +3,8 @@
 Radio player for the Alfajr FM radio station: one SwiftUI app for iOS,
 iPadOS and macOS, version 26.0 and later.
 
-The app plays the station's live stream, also in the background, with the
+The app is made for blind listeners and is meant to be used with VoiceOver.
+It plays the station's live stream, also in the background, with the
 controls on the lock screen. It has the station's news and program pages,
 links to its social media, and settings for the stream quality and for
 playing on a cellular network. It is in English, Spanish and Arabic.

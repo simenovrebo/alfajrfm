@@ -96,10 +96,33 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 - **`iOS/` and `web/`:** the original app, the HTML5 players and the PHP push
   server were removed on 2026-12-26. They remain at the `baseline` tag.
 
+## Accessibility
+
+The app is made for blind listeners, so it must work with VoiceOver alone.
+
+- **Labels:** every control has a spoken label, in all three languages. The
+  playback buttons show only icons but are read as Play, Pause, Stop and
+  Share, as in the original app.
+- **Magic Tap:** on iOS, VoiceOver's two-finger double tap starts and pauses
+  the radio from any tab. On the Mac the media keys do the same.
+- **Silence is announced:** when the radio cannot play (no network, cellular
+  not allowed, the stream failed), VoiceOver says why, whichever tab is
+  open. The original app showed an alert for this, which VoiceOver read; the
+  status line alone would be seen but not heard.
+- **Large text:** the player screen scrolls when the text is too large to
+  fit, and was looked at with the largest accessibility size.
+- **About:** each row is one stop, read as label and value together, and the
+  phone number is read digit by digit.
+- **The image** is hidden from VoiceOver: it says nothing the text does not.
+- **Start:** the radio starts at launch, so a listener need not find the
+  play button first.
+
 ## Not checked
 
 These need a device or a person, and were not checked during the rewrite:
 
+- VoiceOver itself: the labels, Magic Tap, the announcements and the About
+  rows were written from the documentation and built, but never heard.
 - Background audio and the lock screen controls on a real iPhone.
 - The stream changing when the network changes, and interruptions such as
   phone calls.

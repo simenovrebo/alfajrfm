@@ -84,8 +84,8 @@ public final class RadioPlayer {
 		state = .stopped
 	}
 
-	/// Media keys and headsets send one command for both
-	private func togglePlayPause() {
+	/// Media keys, headsets and VoiceOver's two-finger double tap send one command for both
+	public func togglePlayPause() {
 		if state == .playing || state == .loading {
 			pause()
 		} else {

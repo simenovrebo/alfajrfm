@@ -2,6 +2,13 @@
 
 Only what differs from the shared rules is listed here.
 
+## Accessibility
+
+- The app is made for blind listeners. Everything must work with VoiceOver
+  alone: every control has a spoken label, nothing is told by sight only, and
+  the layout holds at the largest text sizes. `docs/Decisions.md` says what
+  is in place.
+
 ## Structure
 
 - This project follows the Xcode template in `MAPPESTRUKTUR.md`.

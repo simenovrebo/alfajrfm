@@ -9,34 +9,34 @@ struct PlayerView: View {
 	}
 
 	var body: some View {
-		VStack(spacing: 20) {
-			Image("Alaqsa")
-				.resizable()
-				.scaledToFit()
-				.frame(maxWidth: 612)
-				.accessibilityHidden(true)
-			Text("Alaqsa, we are coming!")
-			status
-			controls
+		// Scrolls when the text is set very large and no longer fits; otherwise the content is centred as before
+		GeometryReader { proxy in
+			ScrollView {
+				VStack(spacing: 20) {
+					Image("Alaqsa")
+						.resizable()
+						.scaledToFit()
+						.frame(maxWidth: 612)
+						.accessibilityHidden(true)
+					Text("Alaqsa, we are coming!")
+					status
+					controls
+				}
+				.multilineTextAlignment(.center)
+				.padding()
+				.frame(maxWidth: .infinity, minHeight: proxy.size.height)
+			}
+			.scrollBounceBehavior(.basedOnSize)
 		}
-		.multilineTextAlignment(.center)
-		.padding()
-		.frame(maxWidth: .infinity, maxHeight: .infinity)
 	}
 
 	@ViewBuilder private var status: some View {
 		if let title = player.title {
 			Text(verbatim: title)
+		} else if let message = player.state.message {
+			Text(message)
 		} else {
-			switch player.state {
-			case .loading: Text("Loading…")
-			case .stopped: Text("Stopped")
-			case .paused: Text("Paused")
-			case .blocked(.noNetwork): Text("Network unavailable. Please reconnect to the internet.")
-			case .blocked(.cellularNotAllowed): Text("Radio disabled on cellular network due to settings.")
-			case .failed: Text("Could not play the stream.")
-			case .playing: Text(verbatim: Station.name)
-			}
+			Text(verbatim: Station.name)
 		}
 	}
 
