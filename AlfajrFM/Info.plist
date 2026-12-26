@@ -3,6 +3,15 @@
 <plist version="1.0">
 <dict>
 	<!-- Merged with the keys Xcode generates (GENERATE_INFOPLIST_FILE). Keys that cannot be build settings go here. -->
+	<!-- The launch screen on iOS: the Al Aqsa image, centred. LaunchImage is the same picture at half the size in
+	     points (306), so that it fits the narrowest phone. The Mac has no launch screen. -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIImageName</key>
+		<string>LaunchImage</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<true/>
+	</dict>
 	<!-- The radio keeps playing when the app is in the background on iOS -->
 	<key>UIBackgroundModes</key>
 	<array>

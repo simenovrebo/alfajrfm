@@ -1,7 +1,192 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-
+    "About" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "حول التطبيق" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sobre" } }
+      }
+    },
+    "Alaqsa, we are coming!" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الأقصى، ونحن مستمدة!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alaqsa, estamos viniendo!" } }
+      }
+    },
+    "Alfajr FM Copyright ©" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "Alfajr FM Copyright ©" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alfajr FM Copyright ©" } }
+      }
+    },
+    "Always use low quality on cellular" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "استخدم دائمًا الجودة المنخفضة على شبكة الجوال" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Usar siempre baja calidad en la red móvil" } }
+      }
+    },
+    "Connect on Facebook" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تابعنا بالفيسبوك" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Conecta en Facebook" } }
+      }
+    },
+    "Could not load the page" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تعذّر تحميل الصفحة" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar la página" } }
+      }
+    },
+    "Could not play the stream." : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تعذّر تشغيل البث." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo reproducir la emisión." } }
+      }
+    },
+    "email:" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "البريد الإلكتروني:" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "correo:" } }
+      }
+    },
+    "Follow on Twitter" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تابعنا بتويتر" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Siga en Twitter" } }
+      }
+    },
+    "High" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الجودة العالية" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alto" } }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الصفحة الرئيسية" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Home" } }
+      }
+    },
+    "Loading…" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تحميل" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando…" } }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الجودة المنخفضة" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bajo" } }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "للمزيد" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Más" } }
+      }
+    },
+    "Network unavailable. Please reconnect to the internet." : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الشبكة غير متوفرة. يرجى إعادة الاتصال بالإنترنت." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Red no disponible. Vuelve a conectarte a internet." } }
+      }
+    },
+    "News" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "أخبار" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Noticias" } }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "إيقاف مؤقت" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pausa" } }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "متوقف مؤقتًا" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En pausa" } }
+      }
+    },
+    "Phone:" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الهاتف:" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Teléfono:" } }
+      }
+    },
+    "Play" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تشغيل" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Play" } }
+      }
+    },
+    "Program" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "البرامج" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Programa" } }
+      }
+    },
+    "Radio disabled on cellular network due to settings." : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الراديو معطّل على شبكة الجوال بسبب الإعدادات." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La radio está desactivada en la red móvil por la configuración." } }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "إعدادات" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configuración" } }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "دعوة صديق" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Share" } }
+      }
+    },
+    "site:" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الموقع:" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "sitio:" } }
+      }
+    },
+    "Social" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "التواصل الإجتماعى" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Social" } }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "إيقاف" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Stop" } }
+      }
+    },
+    "Stopped" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "متوقف" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detenido" } }
+      }
+    },
+    "Streaming Quality" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "جودة البث" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Calidad Streaming" } }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "إعادة المحاولة" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reintentar" } }
+      }
+    },
+    "Use cellular network" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "استخدام شبكة الجوال" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Usar red móvil" } }
+      }
+    }
   },
   "version" : "1.0"
 }

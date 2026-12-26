@@ -52,6 +52,8 @@ struct PlayerView: View {
 				Label("Share", systemImage: "square.and.arrow.up")
 			}
 		}
+		// Playback controls keep their order and direction in right-to-left languages, like the play symbol itself
+		.environment(\.layoutDirection, .leftToRight)
 		.labelStyle(.iconOnly)
 		// Icons alone at body size are too small to hit on a phone
 		.font(.title)

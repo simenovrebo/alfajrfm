@@ -15,7 +15,7 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 | 3 | Player screen: play, pause, stop, share, title from the stream, background audio, lock screen controls, the Al Aqsa text | Done |
 | 4 | Settings: quality, use cellular, always low quality on cellular | Done |
 | 5 | News, Program, Social and About | Done |
-| 6 | Languages (English, Spanish, Arabic), icon, launch screen | |
+| 6 | Languages (English, Spanish, Arabic), icon, launch screen | Done |
 | 7 | Remove `iOS/` and `web/`, final documentation | |
 
 ## Decided
@@ -63,8 +63,19 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 - **Before the network is known:** the player waits for the first network
   value before it plays, so that it never starts on cellular for a listener
   who has turned cellular off.
-- **Icon and launch screen:** the icon is made from `Alaqsa.jpg`, and the
-  launch screen shows `Alaqsa.jpg` centred.
+- **Icon and launch screen:** the icon is made from `Alaqsa.jpg`, scaled up
+  from 612 to 1024 pixels, and the launch screen on iOS shows `Alaqsa.jpg`
+  centred at half its size.
+- **Languages:** English, Spanish and Arabic, in `Localizable.xcstrings`,
+  written by hand (`xcodebuild` does not fill the catalog). The Spanish and
+  Arabic texts are the original app's where it had them. The texts that are
+  new in this app were translated in the rewrite and have not been read by
+  a native speaker.
+- **About in Arabic:** the original app's Arabic About text named another
+  station's contact details (Radio Alresalah in Gaza). The new About screen
+  shows the same details in every language and translates only the labels.
+- **Right-to-left:** the layout mirrors in Arabic, except the playback
+  controls, which keep their order.
 - **Bundle identifier:** `no.simenovrebo.alfajrfm`, signed automatically.
 - **macOS:** the app is sandboxed, with outgoing network access only.
 - **Concurrency:** Swift 6 language mode in the app and the package, with no
@@ -83,7 +94,6 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 ## Open
 
 - `bin/release` makes the notarized Mac build only. There is no notarization
-  for iOS and iPadOS: the nearest is a signed `.ipa`, and which kind (App
-  Store Connect, ad hoc or development) is not decided. The Mac has no Apple
-  Distribution certificate yet, which the first two need.
-- `AppIcon.icon` comes in step 6.
+  for iOS and iPadOS: the nearest is a signed `.ipa`. The release for iOS and
+  iPadOS through App Store Connect waits, as decided on 2026-12-26. The Mac
+  has no Apple Distribution certificate yet, which it will need.
