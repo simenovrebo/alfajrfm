@@ -4,10 +4,11 @@ Only what differs from the shared rules is listed here.
 
 ## Structure
 
-- This project is an exception to the Xcode template in `MAPPESTRUKTUR.md`,
-  as decided on 2026-12-26. Do not restructure it to match the template.
-- The minimum version is iOS 6.1. As part of that exception, this line takes
-  precedence over rule 7 in `MAPPESTRUKTUR.md`.
+- This project follows the Xcode template in `MAPPESTRUKTUR.md`.
+- The minimum version is 26.0 for iOS, iPadOS and macOS, as rule 7 in
+  `MAPPESTRUKTUR.md` requires.
+- The original Objective-C app in `iOS/` targets iOS 6.1 and is kept at the
+  `baseline` tag. It is being replaced by a SwiftUI app.
 
 ## Git
 
