@@ -1,0 +1,31 @@
+#!/bin/bash
+# Builds AlfajrFM.app for macOS and for the iOS Simulator, Apple Silicon only. Usage: bin/build [‹setting›=‹value› …]
+#
+# Builds AlfajrFM.xcodeproj as it is (the project is committed, never generated). Release is the only configuration.
+# The one target is built once per platform: the Mac app is signed, the Simulator app needs no signing, so the build
+# also works where there is no iOS provisioning profile (the CI runner). ARCHS is arm64 in the project, but Xcode
+# builds the Swift package with its standard architectures; setting it on the command line applies to every target.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+for setting in "$@"; do
+	[[ "$setting" == [A-Z]*=* ]] || { echo "Usage: bin/build [‹setting›=‹value› …]" >&2; exit 64; }
+done
+
+cd "$root"
+
+for destination in 'generic/platform=macOS' 'generic/platform=iOS Simulator'; do
+	xcodebuild -project AlfajrFM.xcodeproj -scheme AlfajrFM -configuration Release \
+		-destination "$destination" -derivedDataPath .build/xcode ARCHS=arm64 "$@" build
+done
+
+mac=".build/xcode/Build/Products/Release/AlfajrFM.app"
+simulator=".build/xcode/Build/Products/Release-iphonesimulator/AlfajrFM.app"
+for binary in "$mac/Contents/MacOS/AlfajrFM" "$simulator/AlfajrFM"; do
+	archs="$(lipo -archs "$binary")"
+	if [[ "$archs" != "arm64" ]]; then
+		echo "Expected an arm64-only app, got: $archs ($binary)" >&2
+		exit 1
+	fi
+done
+echo "Built $mac and $simulator (arm64)"

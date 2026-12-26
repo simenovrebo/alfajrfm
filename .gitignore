@@ -8,6 +8,8 @@
 # files created by Xcode 4
 xcuserdata/
 # build products
+.build*/
+.swiftpm/
 *.build/
 build/
 DerivedData/

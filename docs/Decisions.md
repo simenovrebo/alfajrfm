@@ -1,0 +1,53 @@
+# Decisions
+
+What has been decided for the SwiftUI rewrite, and how far it has come. The
+original Objective-C app is the `baseline` tag.
+
+## The rewrite
+
+The app is rewritten in SwiftUI as one target for iOS, iPadOS and macOS,
+version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
+
+| Step | Content | State |
+|---|---|---|
+| 1 | Skeleton: project, app folder, package, `bin/`, CI | Done |
+| 2 | Core in `AlfajrFMKit`: streams, quality, stream choice from network and settings, player, network monitoring | |
+| 3 | Player screen: play, pause, stop, share, title from the stream, background audio, lock screen controls, the Al Aqsa text | |
+| 4 | Settings: quality, use cellular, always low quality on cellular | |
+| 5 | News, Program, Social and About | |
+| 6 | Languages (English, Spanish, Arabic), icon, launch screen | |
+| 7 | Remove `iOS/` and `web/`, final documentation | |
+
+## Decided
+
+- **Streams:** both come from `live.atyaf.co` over HTTPS. High quality is
+  the 128 kbit/s MP3 stream, low quality the 96 kbit/s AAC stream. The old
+  `s2.voscast.com` address is not used: its port now serves another station.
+- **News and Program:** the tabs stay and point at the old addresses
+  (`radio.alresalah.ps/m/` and `www.alfajrfm.com`) for now, although neither
+  answers as of 2026-12-26.
+- **Social:** the Twitter and Facebook links open in the browser, not in web
+  views inside the app.
+- **Al Aqsa text:** the player screen shows it under the image, in all three
+  languages. The original app had the label but emptied it at startup. The
+  English text is spelled "coming".
+- **Cellular settings:** shown on iOS only, since a Mac has no cellular
+  network.
+- **Lock screen:** the title and the play controls are shown there.
+- **Icon and launch screen:** the icon is made from `Alaqsa.jpg`, and the
+  launch screen shows `Alaqsa.jpg` centred.
+- **Bundle identifier:** `no.simenovrebo.alfajrfm`, signed automatically.
+- **macOS:** the app is sandboxed, with outgoing network access only.
+- **Concurrency:** Swift 6 language mode in the app and the package, with no
+  default actor isolation in either.
+- **CI:** Forgejo Actions on `git.kodd.no` only. See `CLAUDE.md`.
+- **License:** none for the repository as a whole, as the code has several
+  authors.
+- **`web/`:** the HTML5 players and the PHP push server are removed in
+  step 7. They remain at the `baseline` tag.
+
+## Open
+
+- `bin/release` is not written: how the app is to be released (App Store,
+  notarized Mac build) is not decided.
+- `AppIcon.icon` comes in step 6.

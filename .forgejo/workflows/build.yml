@@ -1,0 +1,27 @@
+# Runs the package's tests and builds the app for macOS and the iOS Simulator, on the Mac runner connected to Forgejo.
+# Started by a push to master, and by hand (Actions → CI → Run workflow).
+#
+# The repository is pushed to two Forgejo servers that share the same runners. Only git.kodd.no builds: on the other
+# server the job is skipped, so a push is not built twice.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+name: CI
+
+jobs:
+  build:
+    if: github.server_url == 'https://git.kodd.no'
+    runs-on: macos-arm64
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests
+        run: bin/test
+
+      - name: Build the app
+        run: bin/build

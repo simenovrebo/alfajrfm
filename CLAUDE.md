@@ -21,7 +21,13 @@ Only what differs from the shared rules is listed here.
 - The GitHub repository is a public fork. Nothing that cannot be public goes
   into this repository.
 
-## No CI and no license
+## CI
 
-- There is no CI.
-- There is no `LICENSE`: the code is not mine alone.
+- CI is Forgejo Actions and builds only on `git.kodd.no`. The secondary
+  Forgejo server uses the same runners, so the job in
+  `.forgejo/workflows/build.yml` is skipped there.
+
+## No license
+
+- There is no `LICENSE`: the code is not mine alone. This is the one
+  deviation from the template.
