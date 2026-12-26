@@ -31,8 +31,9 @@ Xcode 27 is needed.
 - `bin/build` builds the app for macOS and the iOS Simulator.
 - `bin/test` runs the package's tests. `ALFAJR_LIVE=1 bin/test --filter
   playsTheLiveStream` also plays the real stream.
-- `bin/release` makes the notarized Mac build and a development-signed
-  `.ipa` for iOS and iPadOS, and writes both to the desktop.
+- `bin/release` writes the releases to the desktop: the notarized Mac build,
+  a development-signed `.ipa` for iOS and iPadOS, and the `.ipa` and `.pkg`
+  for App Store Connect. It uploads nothing.
 
 ## License
 

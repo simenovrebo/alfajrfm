@@ -21,8 +21,15 @@
 #      Xcode to be signed in to the team's account, and at least one device registered there
 #   7. Writes ~/Desktop/AlfajrFM-‹version›-iOS.ipa
 #
-# Both are built and checked before anything is sent to Apple's notary service, and nothing is written to the desktop
-# unless all of it worked. Nothing is published, and nothing is uploaded to App Store Connect.
+# App Store Connect (TestFlight and the App Store):
+#   8. Exports the iOS archive once more, signed for distribution, and archives and exports the Mac app the same
+#      way. These are the files App Store Connect takes: an .ipa and a .pkg. Each upload needs a build number
+#      (CURRENT_PROJECT_VERSION in the Xcode project) higher than the last one uploaded for the version
+#   9. Writes ~/Desktop/AlfajrFM-‹version›-‹build›-iOS-AppStore.ipa and …-macOS-AppStore.pkg
+#
+# All of it is built and checked before anything is sent to Apple's notary service, and nothing is written to the
+# desktop unless all of it worked. Nothing is published and nothing is uploaded to App Store Connect: the two App
+# Store files are uploaded by hand, with Transporter.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -125,12 +132,47 @@ grep -q "Authority=Apple Development: " <<< "$signature" || { echo "The .ipa is 
 [[ -f "$payload/embedded.mobileprovision" ]] || { echo "The .ipa has no provisioning profile" >&2; exit 1; }
 [[ "$(lipo -archs "$payload/AlfajrFM")" == "arm64" ]] || { echo "The .ipa is not arm64 only" >&2; exit 1; }
 
+# =====================
+# = App Store Connect =
+# =====================
+
+# The same for both platforms. The build number stays the project's: Xcode would otherwise pick one itself
+storeOptions="$out/ExportOptions-AppStore.plist"
+plutil -create xml1 "$storeOptions"
+plutil -insert method -string app-store-connect "$storeOptions"
+plutil -insert destination -string export "$storeOptions"
+plutil -insert signingStyle -string automatic "$storeOptions"
+plutil -insert teamID -string "$team" "$storeOptions"
+plutil -insert manageAppVersionAndBuildNumber -bool NO "$storeOptions"
+
+echo "Exporting for App Store Connect (iOS and iPadOS)…"
+xcodebuild -exportArchive -archivePath "$archive" -exportPath "$out/store-ios" -exportOptionsPlist "$storeOptions" \
+	-allowProvisioningUpdates
+storeIpaExported="$out/store-ios/AlfajrFM.ipa"
+[[ -f "$storeIpaExported" ]] || { echo "The export gave no AlfajrFM.ipa in $out/store-ios" >&2; exit 1; }
+ditto -x -k "$storeIpaExported" "$out/store-ipa"
+signature="$(codesign -dvv "$out/store-ipa/Payload/AlfajrFM.app" 2>&1)"
+grep -q "Authority=Apple Distribution: " <<< "$signature" || { echo "The App Store .ipa is not signed for distribution" >&2; exit 1; }
+
+echo "Archiving and exporting for App Store Connect (macOS)…"
+macArchive="$root/.build/xcode/AlfajrFM-macOS.xcarchive"
+xcodebuild -project AlfajrFM.xcodeproj -scheme AlfajrFM -configuration Release \
+	-destination 'generic/platform=macOS' -derivedDataPath .build/xcode -archivePath "$macArchive" \
+	-allowProvisioningUpdates ARCHS=arm64 archive
+xcodebuild -exportArchive -archivePath "$macArchive" -exportPath "$out/store-mac" -exportOptionsPlist "$storeOptions" \
+	-allowProvisioningUpdates
+storePkgExported="$out/store-mac/AlfajrFM.pkg"
+[[ -f "$storePkgExported" ]] || { echo "The export gave no AlfajrFM.pkg in $out/store-mac" >&2; exit 1; }
+pkgutil --check-signature "$storePkgExported" > /dev/null || { echo "The App Store .pkg is not signed" >&2; exit 1; }
+
 # ============
 # = Notarize =
 # ============
 
 zip="$HOME/Desktop/AlfajrFM-$version-macOS.zip"
 ipa="$HOME/Desktop/AlfajrFM-$version-iOS.ipa"
+storeIpa="$HOME/Desktop/AlfajrFM-$version-$build-iOS-AppStore.ipa"
+storePkg="$HOME/Desktop/AlfajrFM-$version-$build-macOS-AppStore.pkg"
 
 if $notarize; then
 	echo "Notarizing…"
@@ -151,8 +193,10 @@ fi
 
 rm -f "$zip"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
-rm -f "$ipa"
+rm -f "$ipa" "$storeIpa" "$storePkg"
 cp "$exported" "$ipa"
+cp "$storeIpaExported" "$storeIpa"
+cp "$storePkgExported" "$storePkg"
 
 echo
 echo "Released $version ($build):"
@@ -162,3 +206,5 @@ else
 	echo "  $zip (NOT notarized)"
 fi
 echo "  $ipa (development-signed, for the team's registered devices)"
+echo "  $storeIpa (for App Store Connect, not uploaded)"
+echo "  $storePkg (for App Store Connect, not uploaded)"

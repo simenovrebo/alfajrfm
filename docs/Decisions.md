@@ -97,6 +97,14 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
   which installs on the devices registered in the team. An `.ipa` cannot be
   notarized: that is for Mac apps. Xcode signs it with the team's wildcard
   development profile.
+- **App Store Connect:** the app is registered there, for iOS and macOS,
+  as AlfajrFM. `bin/release` also writes the two files App Store Connect
+  takes, an `.ipa` and a `.pkg` signed for distribution, with the build
+  number in their names. The script uploads nothing: the files are uploaded
+  by hand, with Transporter, and are then in TestFlight. Before each upload,
+  `CURRENT_PROJECT_VERSION` in the Xcode project is raised by one.
+- **Encryption:** `Info.plist` says the app uses no encryption that needs an
+  export declaration (it only uses the system's HTTPS).
 - **CI:** Forgejo Actions on `git.kodd.no` only. See `CLAUDE.md`.
 - **License:** none for the repository as a whole, as the code has several
   authors.
@@ -141,6 +149,5 @@ These need a device or a person, and were not checked during the rewrite:
 
 ## Open
 
-- The release for iOS and iPadOS through App Store Connect waits, as decided
-  on 2026-12-26. The Mac has no Apple Distribution certificate yet, which it
-  will need.
+- Nothing has been uploaded to App Store Connect yet, so TestFlight is
+  untried.
