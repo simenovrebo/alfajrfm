@@ -1,0 +1,118 @@
+#!/bin/bash
+# Builds a notarized release of AlfajrFM.app for macOS (Apple Silicon only).
+#
+# Usage: bin/release [--skip-notarization]
+#
+#   1. Removes .build/xcode, so the build is from nothing, then bin/build without the entitlement that lets a
+#      debugger attach (get-task-allow), which Xcode adds to what it builds for Run
+#   2. Signs the app again with the Developer ID certificate, the hardened runtime, a secure timestamp and the
+#      sandbox entitlements: Xcode signed it for development
+#   3. Checks the signature, and that nothing allows debugging
+#   4. Notarizes with a notarytool keychain profile and staples the ticket. The profile holds the Apple ID's
+#      credentials for the team and nothing about the app, so the one NativeSyntax made is used. Another one is given
+#      with NOTARY_PROFILE, and made with: xcrun notarytool store-credentials ‹name› --apple-id … --team-id ‹team›
+#   5. Writes ~/Desktop/AlfajrFM-‹version›-macOS.zip, ready to hand out (an older zip of the same version is replaced)
+#
+# Nothing is uploaded anywhere but to Apple's notary service, and nothing is published.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+
+notarize=true
+for arg in "$@"; do
+	case "$arg" in
+		--skip-notarization) notarize=false ;;
+		*) echo "Usage: bin/release [--skip-notarization]" >&2; exit 64 ;;
+	esac
+done
+
+profile="${NOTARY_PROFILE:-NativeSyntax}"
+out="$root/.build/notarize" # not .build/release, where SwiftPM links a Release build
+
+# The version, the build number and the team, as set in the Xcode project
+settings="$(xcodebuild -project AlfajrFM.xcodeproj -target AlfajrFM -configuration Release -showBuildSettings 2>/dev/null)"
+setting () { sed -n "s/^ *$1 = //p" <<< "$settings" | head -1; }
+version="$(setting MARKETING_VERSION)"
+build="$(setting CURRENT_PROJECT_VERSION)"
+team="$(setting DEVELOPMENT_TEAM)"
+[[ -n "$version" && -n "$team" ]] || { echo "Could not read the version and the team from the Xcode project" >&2; exit 1; }
+
+identity="$(security find-identity -v -p codesigning | sed -n "s/.*\"\(Developer ID Application: .*($team)\)\"/\1/p" | head -1)"
+[[ -n "$identity" ]] || { echo "No Developer ID Application certificate for team $team in the keychain" >&2; exit 1; }
+
+if $notarize && ! check="$(xcrun notarytool history --keychain-profile "$profile" 2>&1)"; then
+	# notarytool's own error says why: a missing profile, an expired agreement (HTTP 403), a wrong password, no network
+	echo "notarytool cannot use the keychain profile “${profile}”:" >&2
+	echo "$check" | sed 's/^/  /' >&2
+	exit 1
+fi
+
+# =========
+# = Build =
+# =========
+
+rm -rf "$root/.build/xcode" # only what bin/build made
+bin/build CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO
+app="$root/.build/xcode/Build/Products/Release/AlfajrFM.app"
+
+# ========
+# = Sign =
+# ========
+
+# The package is linked into the app's one binary, so there is no other code in the bundle to sign
+codesign --force --sign "$identity" --options runtime --timestamp \
+	--entitlements "$root/AlfajrFM/AlfajrFM.entitlements" "$app"
+
+# ==========
+# = Verify =
+# ==========
+
+echo "Checking the signature…"
+codesign --verify --deep --strict --verbose=1 "$app"
+info="$(codesign -dvv "$app" 2>&1)"
+grep -q "Authority=Developer ID Application: .*($team)" <<< "$info" || { echo "Not signed with Developer ID" >&2; exit 1; }
+grep -q "Timestamp=" <<< "$info" || { echo "No secure timestamp" >&2; exit 1; }
+grep -q "flags=.*runtime" <<< "$info" || { echo "No hardened runtime" >&2; exit 1; }
+entitlements="$(codesign -d --entitlements - --xml "$app" 2>/dev/null)"
+if grep -q "get-task-allow" <<< "$entitlements"; then
+	echo "Allows debugging (get-task-allow)" >&2
+	exit 1
+fi
+grep -q "com.apple.security.app-sandbox" <<< "$entitlements" || { echo "Not sandboxed" >&2; exit 1; }
+
+# ============
+# = Notarize =
+# ============
+
+rm -rf "$out"
+mkdir -p "$out"
+zip="$HOME/Desktop/AlfajrFM-$version-macOS.zip"
+
+if $notarize; then
+	echo "Notarizing…"
+	ditto -c -k --sequesterRsrc --keepParent "$app" "$out/notarize.zip"
+	result="$(xcrun notarytool submit "$out/notarize.zip" --keychain-profile "$profile" --wait --output-format plist)"
+	rm "$out/notarize.zip"
+	status="$(/usr/libexec/PlistBuddy -c "Print :status" /dev/stdin <<< "$result")"
+	id="$(/usr/libexec/PlistBuddy -c "Print :id" /dev/stdin <<< "$result")"
+	if [[ "$status" != "Accepted" ]]; then
+		echo "Notarization failed ($status):" >&2
+		xcrun notarytool log "$id" --keychain-profile "$profile" >&2 || true
+		exit 1
+	fi
+	xcrun stapler staple "$app"
+	xcrun stapler validate "$app"
+	spctl --assess --type execute --verbose=2 "$app"
+fi
+
+rm -f "$zip"
+ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
+
+echo
+if $notarize; then
+	echo "Released $version ($build), notarized:"
+else
+	echo "Built $version ($build), NOT notarized:"
+fi
+echo "  $zip"

@@ -17,7 +17,8 @@ come.
   and the tests.
 - `AlfajrFM.xcodeproj`: the Xcode project. Release is its only configuration.
 - `bin/`: `bin/build` builds the app for macOS and the iOS Simulator,
-  `bin/test` runs the package's tests.
+  `bin/test` runs the package's tests, `bin/release` makes the notarized Mac
+  build.
 - `docs/`: documentation.
 - `iOS/`: the original iOS app, written in Objective-C in 2013 for iOS 6.1.
   It is removed when the rewrite is complete.
