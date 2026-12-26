@@ -76,6 +76,9 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
   shows the same details in every language and translates only the labels.
 - **Right-to-left:** the layout mirrors in Arabic, except the playback
   controls, which keep their order.
+- **Name:** the app is called AlfajrFM, without a space, in the App Store and
+  under its icon. The station is called Alfajr FM, with a space, and that is
+  what the status line, the lock screen and the About screen say.
 - **Bundle identifier:** `no.simenovrebo.alfajrfm`, signed automatically.
 - **macOS:** the app is sandboxed, with outgoing network access only.
 - **Concurrency:** Swift 6 language mode in the app and the package, with no
