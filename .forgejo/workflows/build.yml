@@ -12,7 +12,7 @@ name: CI
 
 jobs:
   build:
-    if: github.server_url == 'https://git.kodd.no'
+    if: contains(github.server_url, 'git.kodd.no')
     runs-on: macos-arm64
     timeout-minutes: 30
     env:
