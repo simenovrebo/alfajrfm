@@ -79,6 +79,10 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 - **Name:** the app is called AlfajrFM, without a space, in the App Store and
   under its icon. The station is called Alfajr FM, with a space, and that is
   what the status line, the lock screen and the About screen say.
+- **Mac window:** a new window is 480 by 680 points, upright like the phone
+  screen, and cannot be made smaller than 380 by 440. On every platform the
+  image shrinks in a low window, so that the text and the controls stay in
+  view.
 - **Bundle identifier:** `no.simenovrebo.alfajrfm`, signed automatically.
 - **macOS:** the app is sandboxed, with outgoing network access only.
 - **Concurrency:** Swift 6 language mode in the app and the package, with no

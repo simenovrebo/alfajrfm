@@ -20,7 +20,16 @@ struct AlfajrFMApp: App {
 				.onChange(of: player.settings) { _, settings in
 					SettingsStore().save(settings)
 				}
+				#if os(macOS)
+				// Smaller than this, the tabs and the player no longer fit
+				.frame(minWidth: 380, minHeight: 440)
+				#endif
 		}
+		#if os(macOS)
+		// A new window is upright, like the phone screen the app was drawn for, with room for the whole player
+		.defaultSize(width: 480, height: 680)
+		.windowResizability(.contentMinSize)
+		#endif
 		#if os(macOS)
 		Settings {
 			SettingsView()

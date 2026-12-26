@@ -13,10 +13,12 @@ struct PlayerView: View {
 		GeometryReader { proxy in
 			ScrollView {
 				VStack(spacing: 20) {
+					// The image gives way first: in a low window (a Mac, a phone on its side) it shrinks, so that the
+					// text and the controls under it are still in view without scrolling
 					Image("Alaqsa")
 						.resizable()
 						.scaledToFit()
-						.frame(maxWidth: 612)
+						.frame(maxWidth: 612, maxHeight: max(120, proxy.size.height * 0.55))
 						.accessibilityHidden(true)
 					Text("Alaqsa, we are coming!")
 					status
