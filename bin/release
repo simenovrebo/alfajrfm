@@ -1,8 +1,9 @@
 #!/bin/bash
-# Builds a notarized release of AlfajrFM.app for macOS (Apple Silicon only).
+# Builds a release of AlfajrFM: a notarized app for macOS (Apple Silicon only) and an .ipa for iOS and iPadOS.
 #
 # Usage: bin/release [--skip-notarization]
 #
+# macOS:
 #   1. Removes .build/xcode, so the build is from nothing, then bin/build without the entitlement that lets a
 #      debugger attach (get-task-allow), which Xcode adds to what it builds for Run
 #   2. Signs the app again with the Developer ID certificate, the hardened runtime, a secure timestamp and the
@@ -13,7 +14,15 @@
 #      with NOTARY_PROFILE, and made with: xcrun notarytool store-credentials ‹name› --apple-id … --team-id ‹team›
 #   5. Writes ~/Desktop/AlfajrFM-‹version›-macOS.zip, ready to hand out (an older zip of the same version is replaced)
 #
-# Nothing is uploaded anywhere but to Apple's notary service, and nothing is published.
+# iOS and iPadOS:
+#   6. Archives the app for devices and exports a development-signed .ipa, which installs on the devices registered
+#      in the team. An .ipa cannot be notarized: that is for Mac apps. Xcode makes the provisioning profile itself
+#      (-allowProvisioningUpdates), and the first time it registers the bundle identifier with Apple. This needs
+#      Xcode to be signed in to the team's account, and at least one device registered there
+#   7. Writes ~/Desktop/AlfajrFM-‹version›-iOS.ipa
+#
+# Both are built and checked before anything is sent to Apple's notary service, and nothing is written to the desktop
+# unless all of it worked. Nothing is published, and nothing is uploaded to App Store Connect.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -81,13 +90,47 @@ if grep -q "get-task-allow" <<< "$entitlements"; then
 fi
 grep -q "com.apple.security.app-sandbox" <<< "$entitlements" || { echo "Not sandboxed" >&2; exit 1; }
 
+rm -rf "$out"
+mkdir -p "$out"
+
+# ===================
+# = iOS and iPadOS =
+# ===================
+
+echo "Archiving for iOS and iPadOS…"
+archive="$root/.build/xcode/AlfajrFM-iOS.xcarchive"
+xcodebuild -project AlfajrFM.xcodeproj -scheme AlfajrFM -configuration Release \
+	-destination 'generic/platform=iOS' -derivedDataPath .build/xcode -archivePath "$archive" \
+	-allowProvisioningUpdates ARCHS=arm64 archive
+
+# “debugging” is the export method for a development-signed app
+options="$out/ExportOptions.plist"
+plutil -create xml1 "$options"
+plutil -insert method -string debugging "$options"
+plutil -insert signingStyle -string automatic "$options"
+plutil -insert teamID -string "$team" "$options"
+plutil -insert thinning -string "<none>" "$options"
+xcodebuild -exportArchive -archivePath "$archive" -exportPath "$out/ios" -exportOptionsPlist "$options" \
+	-allowProvisioningUpdates
+exported="$out/ios/AlfajrFM.ipa"
+[[ -f "$exported" ]] || { echo "The export gave no AlfajrFM.ipa in $out/ios" >&2; exit 1; }
+
+echo "Checking the .ipa…"
+ditto -x -k "$exported" "$out/ipa"
+payload="$out/ipa/Payload/AlfajrFM.app"
+codesign --verify --deep --strict --verbose=1 "$payload"
+# Into a variable first: in a pipe, grep -q stops reading at the first match and codesign then fails (pipefail)
+signature="$(codesign -dvv "$payload" 2>&1)"
+grep -q "Authority=Apple Development: " <<< "$signature" || { echo "The .ipa is not signed for development" >&2; exit 1; }
+[[ -f "$payload/embedded.mobileprovision" ]] || { echo "The .ipa has no provisioning profile" >&2; exit 1; }
+[[ "$(lipo -archs "$payload/AlfajrFM")" == "arm64" ]] || { echo "The .ipa is not arm64 only" >&2; exit 1; }
+
 # ============
 # = Notarize =
 # ============
 
-rm -rf "$out"
-mkdir -p "$out"
 zip="$HOME/Desktop/AlfajrFM-$version-macOS.zip"
+ipa="$HOME/Desktop/AlfajrFM-$version-iOS.ipa"
 
 if $notarize; then
 	echo "Notarizing…"
@@ -108,11 +151,14 @@ fi
 
 rm -f "$zip"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
+rm -f "$ipa"
+cp "$exported" "$ipa"
 
 echo
+echo "Released $version ($build):"
 if $notarize; then
-	echo "Released $version ($build), notarized:"
+	echo "  $zip (notarized)"
 else
-	echo "Built $version ($build), NOT notarized:"
+	echo "  $zip (NOT notarized)"
 fi
-echo "  $zip"
+echo "  $ipa (development-signed, for the team's registered devices)"

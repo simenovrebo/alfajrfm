@@ -85,6 +85,11 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
   `~/Desktop/AlfajrFM-‹version›-macOS.zip`. It uses the notarytool keychain
   profile that NativeSyntax made, since a profile is about the Apple ID and
   the team and not the app. `--skip-notarization` leaves Apple out.
+- **iOS and iPadOS release:** the same script archives the app for devices
+  and writes a development-signed `~/Desktop/AlfajrFM-‹version›-iOS.ipa`,
+  which installs on the devices registered in the team. An `.ipa` cannot be
+  notarized: that is for Mac apps. Xcode signs it with the team's wildcard
+  development profile.
 - **CI:** Forgejo Actions on `git.kodd.no` only. See `CLAUDE.md`.
 - **License:** none for the repository as a whole, as the code has several
   authors.
@@ -101,12 +106,11 @@ These need a device or a person, and were not checked during the rewrite:
 - The screens behind taps: News, Program, Social, More, About and Settings
   were built and the app was run, but only the Home tab was looked at.
 - The launch screen, which passes too quickly to capture.
-- The notarization itself: `bin/release` was run with `--skip-notarization`.
+- Installing the `.ipa` on a device.
 - The new Spanish and Arabic texts, by a native speaker.
 
 ## Open
 
-- `bin/release` makes the notarized Mac build only. There is no notarization
-  for iOS and iPadOS: the nearest is a signed `.ipa`. The release for iOS and
-  iPadOS through App Store Connect waits, as decided on 2026-12-26. The Mac
-  has no Apple Distribution certificate yet, which it will need.
+- The release for iOS and iPadOS through App Store Connect waits, as decided
+  on 2026-12-26. The Mac has no Apple Distribution certificate yet, which it
+  will need.
