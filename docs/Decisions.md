@@ -13,7 +13,7 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 | 1 | Skeleton: project, app folder, package, `bin/`, CI | Done |
 | 2 | Core in `AlfajrFMKit`: streams, quality, stream choice from network and settings, player, network monitoring | Done |
 | 3 | Player screen: play, pause, stop, share, title from the stream, background audio, lock screen controls, the Al Aqsa text | Done |
-| 4 | Settings: quality, use cellular, always low quality on cellular | |
+| 4 | Settings: quality, use cellular, always low quality on cellular | Done |
 | 5 | News, Program, Social and About | |
 | 6 | Languages (English, Spanish, Arabic), icon, launch screen | |
 | 7 | Remove `iOS/` and `web/`, final documentation | |
@@ -43,7 +43,11 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
   languages. The original app had the label but emptied it at startup. The
   English text is spelled "coming".
 - **Cellular settings:** shown on iOS only, since a Mac has no cellular
-  network.
+  network. The original "Use 3G" is worded "Use cellular network".
+- **Where the settings are:** on iOS under the More tab, as in the original
+  app. On the Mac in the app menu (Settings…), and there is no More tab.
+- **Saving:** a change takes effect at once, also while the radio plays, and
+  is saved for the next launch.
 - **Lock screen:** the title and the play controls are shown there. There is
   no artwork, because that needs UIKit or AppKit, which the package does not
   import.

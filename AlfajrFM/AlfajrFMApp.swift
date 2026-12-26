@@ -16,6 +16,16 @@ struct AlfajrFMApp: App {
 					hasStarted = true
 					player.play()
 				}
+				// The player is where the settings live while the app runs; every change is kept for the next launch
+				.onChange(of: player.settings) { _, settings in
+					SettingsStore().save(settings)
+				}
 		}
+		#if os(macOS)
+		Settings {
+			SettingsView()
+				.environment(player)
+		}
+		#endif
 	}
 }
