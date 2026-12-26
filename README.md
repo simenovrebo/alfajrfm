@@ -6,12 +6,6 @@ players, plus a PHP server for push notifications.
 This repository is a fork of
 [voipworld/alfajrfm](https://github.com/voipworld/alfajrfm).
 
-## Status
-
-This is an archive. The code has not been maintained since April 2014 and is
-kept as it was. It is not expected to build with current tools, and the stream
-and site addresses in the code may no longer work.
-
 ## Contents
 
 - `iOS/`: the iOS app, written in Objective-C in 2013. It targets iOS 6.1.
