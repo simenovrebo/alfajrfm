@@ -8,5 +8,11 @@
 	<array>
 		<string>audio</string>
 	</array>
+	<!-- The station's pages are plain HTTP. This covers web views only; the audio streams are HTTPS. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
+	</dict>
 </dict>
 </plist>

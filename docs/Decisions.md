@@ -14,7 +14,7 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 | 2 | Core in `AlfajrFMKit`: streams, quality, stream choice from network and settings, player, network monitoring | Done |
 | 3 | Player screen: play, pause, stop, share, title from the stream, background audio, lock screen controls, the Al Aqsa text | Done |
 | 4 | Settings: quality, use cellular, always low quality on cellular | Done |
-| 5 | News, Program, Social and About | |
+| 5 | News, Program, Social and About | Done |
 | 6 | Languages (English, Spanish, Arabic), icon, launch screen | |
 | 7 | Remove `iOS/` and `web/`, final documentation | |
 
@@ -37,6 +37,12 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 - **News and Program:** the tabs stay and point at the old addresses
   (`radio.alresalah.ps/m/` and `www.alfajrfm.com`) for now, although neither
   answers as of 2026-12-26.
+- **Web pages:** News and Program use SwiftUI's own `WebView`. The pages are
+  plain HTTP, so `Info.plist` allows that in web views only
+  (`NSAllowsArbitraryLoadsInWebContent`). A page that cannot be loaded gives
+  a message and a Try Again button.
+- **Tabs:** Home, News, Program, Social and More, the same on both platforms.
+  More holds About, and on iOS also Settings.
 - **Social:** the Twitter and Facebook links open in the browser, not in web
   views inside the app.
 - **Al Aqsa text:** the player screen shows it under the image, in all three
@@ -63,6 +69,11 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 - **macOS:** the app is sandboxed, with outgoing network access only.
 - **Concurrency:** Swift 6 language mode in the app and the package, with no
   default actor isolation in either.
+- **Mac release:** `bin/release` builds from nothing, signs with the
+  Developer ID certificate, notarizes and staples, and writes
+  `~/Desktop/AlfajrFM-‹version›-macOS.zip`. It uses the notarytool keychain
+  profile that NativeSyntax made, since a profile is about the Apple ID and
+  the team and not the app. `--skip-notarization` leaves Apple out.
 - **CI:** Forgejo Actions on `git.kodd.no` only. See `CLAUDE.md`.
 - **License:** none for the repository as a whole, as the code has several
   authors.
@@ -71,6 +82,8 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 
 ## Open
 
-- `bin/release` is not written: how the app is to be released (App Store,
-  notarized Mac build) is not decided.
+- `bin/release` makes the notarized Mac build only. There is no notarization
+  for iOS and iPadOS: the nearest is a signed `.ipa`, and which kind (App
+  Store Connect, ad hoc or development) is not decided. The Mac has no Apple
+  Distribution certificate yet, which the first two need.
 - `AppIcon.icon` comes in step 6.
