@@ -11,7 +11,7 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 | Step | Content | State |
 |---|---|---|
 | 1 | Skeleton: project, app folder, package, `bin/`, CI | Done |
-| 2 | Core in `AlfajrFMKit`: streams, quality, stream choice from network and settings, player, network monitoring | |
+| 2 | Core in `AlfajrFMKit`: streams, quality, stream choice from network and settings, player, network monitoring | Done |
 | 3 | Player screen: play, pause, stop, share, title from the stream, background audio, lock screen controls, the Al Aqsa text | |
 | 4 | Settings: quality, use cellular, always low quality on cellular | |
 | 5 | News, Program, Social and About | |
@@ -23,6 +23,17 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 - **Streams:** both come from `live.atyaf.co` over HTTPS. High quality is
   the 128 kbit/s MP3 stream, low quality the 96 kbit/s AAC stream. The old
   `s2.voscast.com` address is not used: its port now serves another station.
+- **Settings:** the defaults are the original app's: high quality, cellular
+  allowed, low quality on cellular.
+- **Cellular not allowed:** the player stops the audio and says why. The
+  original app only showed a warning and kept playing, because its stop call
+  was commented out.
+- **Title:** the player reads the title from the stream's metadata, but the
+  `live.atyaf.co` streams send none as of 2026-12-26 (no `icy-metaint`), so
+  it stays empty until the server sends one.
+- **Live test:** `ALFAJR_LIVE=1 bin/test --filter playsTheLiveStream` plays
+  the real stream. Without the variable the test is skipped, so the ordinary
+  tests and CI need no network.
 - **News and Program:** the tabs stay and point at the old addresses
   (`radio.alresalah.ps/m/` and `www.alfajrfm.com`) for now, although neither
   answers as of 2026-12-26.

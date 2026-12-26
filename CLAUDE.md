@@ -7,6 +7,9 @@ Only what differs from the shared rules is listed here.
 - This project follows the Xcode template in `MAPPESTRUKTUR.md`.
 - The minimum version is 26.0 for iOS, iPadOS and macOS, as rule 7 in
   `MAPPESTRUKTUR.md` requires.
+- `AlfajrFMKit/Sources/Playback/` is a folder the template does not name. It
+  holds the player and the network monitor, which fit none of `Domain/`,
+  `API/`, `Store/` and `Sync/`.
 - The original Objective-C app in `iOS/` targets iOS 6.1 and is kept at the
   `baseline` tag. It is being replaced by a SwiftUI app.
 
