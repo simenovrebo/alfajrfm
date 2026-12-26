@@ -16,7 +16,7 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 | 4 | Settings: quality, use cellular, always low quality on cellular | Done |
 | 5 | News, Program, Social and About | Done |
 | 6 | Languages (English, Spanish, Arabic), icon, launch screen | Done |
-| 7 | Remove `iOS/` and `web/`, final documentation | |
+| 7 | Remove `iOS/` and `web/`, final documentation | Done |
 
 ## Decided
 
@@ -88,8 +88,21 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 - **CI:** Forgejo Actions on `git.kodd.no` only. See `CLAUDE.md`.
 - **License:** none for the repository as a whole, as the code has several
   authors.
-- **`web/`:** the HTML5 players and the PHP push server are removed in
-  step 7. They remain at the `baseline` tag.
+- **`iOS/` and `web/`:** the original app, the HTML5 players and the PHP push
+  server were removed on 2026-12-26. They remain at the `baseline` tag.
+
+## Not checked
+
+These need a device or a person, and were not checked during the rewrite:
+
+- Background audio and the lock screen controls on a real iPhone.
+- The stream changing when the network changes, and interruptions such as
+  phone calls.
+- The screens behind taps: News, Program, Social, More, About and Settings
+  were built and the app was run, but only the Home tab was looked at.
+- The launch screen, which passes too quickly to capture.
+- The notarization itself: `bin/release` was run with `--skip-notarization`.
+- The new Spanish and Arabic texts, by a native speaker.
 
 ## Open
 

@@ -10,8 +10,8 @@ Only what differs from the shared rules is listed here.
 - `AlfajrFMKit/Sources/Playback/` is a folder the template does not name. It
   holds the player and the network monitor, which fit none of `Domain/`,
   `API/`, `Store/` and `Sync/`.
-- The original Objective-C app in `iOS/` targets iOS 6.1 and is kept at the
-  `baseline` tag. It is being replaced by a SwiftUI app.
+- The original Objective-C app for iOS 6.1, with its web players and push
+  server, is at the `baseline` tag. Do not bring it back into the tree.
 
 ## Git
 
