@@ -11,16 +11,22 @@ public final class RadioPlayer {
 		case failed
 	}
 
-	public private(set) var state: State = .stopped
+	public private(set) var state: State = .stopped {
+		didSet { updateNowPlaying() }
+	}
+
 	/// The "now playing" text the stream sends along with the audio
-	public private(set) var title: String?
+	public private(set) var title: String? {
+		didSet { updateNowPlaying() }
+	}
 
 	public var settings: PlaybackSettings {
 		didSet { followChoice() }
 	}
 
-	/// The latest network seen. Assumed usable until the first value arrives, so that `play()` need not wait.
-	private(set) var network: NetworkKind = .other
+	/// The latest network seen, nil until the first value arrives. Nothing is played before that: guessing would
+	/// start the stream on cellular at launch for a listener who has turned cellular off.
+	private(set) var network: NetworkKind?
 
 	@ObservationIgnored private var wantsToPlay = false
 	@ObservationIgnored private let player = AVPlayer()
@@ -30,6 +36,8 @@ public final class RadioPlayer {
 	/// The metadata output holds its delegate weakly
 	@ObservationIgnored private var metadataReceiver: MetadataReceiver?
 	@ObservationIgnored private var networkTask: Task<Void, Never>?
+	/// Optional only because its commands capture the player, which must be initialised first
+	@ObservationIgnored private var nowPlaying: NowPlaying?
 
 	public init(settings: PlaybackSettings = PlaybackSettings(), networkKinds: AsyncStream<NetworkKind> = NetworkMonitor().kinds()) {
 		self.settings = settings
@@ -40,6 +48,12 @@ public final class RadioPlayer {
 				followChoice()
 			}
 		}
+		nowPlaying = NowPlaying(
+			play: { [weak self] in self?.play() },
+			pause: { [weak self] in self?.pause() },
+			togglePlayPause: { [weak self] in self?.togglePlayPause() },
+			stop: { [weak self] in self?.stop() }
+		)
 	}
 
 	isolated deinit {
@@ -70,9 +84,27 @@ public final class RadioPlayer {
 		state = .stopped
 	}
 
+	/// Media keys and headsets send one command for both
+	private func togglePlayPause() {
+		if state == .playing || state == .loading {
+			pause()
+		} else {
+			play()
+		}
+	}
+
+	private func updateNowPlaying() {
+		nowPlaying?.update(state: state, title: title)
+	}
+
 	/// Brings the audio in line with what the settings and the network allow
 	private func followChoice() {
 		guard wantsToPlay else { return }
+		guard let network else {
+			// The first network value calls this again
+			state = .loading
+			return
+		}
 		switch StreamChoice(settings: settings, network: network) {
 		case .blocked(let reason):
 			unload()

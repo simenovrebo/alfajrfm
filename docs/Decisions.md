@@ -12,7 +12,7 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 |---|---|---|
 | 1 | Skeleton: project, app folder, package, `bin/`, CI | Done |
 | 2 | Core in `AlfajrFMKit`: streams, quality, stream choice from network and settings, player, network monitoring | Done |
-| 3 | Player screen: play, pause, stop, share, title from the stream, background audio, lock screen controls, the Al Aqsa text | |
+| 3 | Player screen: play, pause, stop, share, title from the stream, background audio, lock screen controls, the Al Aqsa text | Done |
 | 4 | Settings: quality, use cellular, always low quality on cellular | |
 | 5 | News, Program, Social and About | |
 | 6 | Languages (English, Spanish, Arabic), icon, launch screen | |
@@ -44,7 +44,15 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
   English text is spelled "coming".
 - **Cellular settings:** shown on iOS only, since a Mac has no cellular
   network.
-- **Lock screen:** the title and the play controls are shown there.
+- **Lock screen:** the title and the play controls are shown there. There is
+  no artwork, because that needs UIKit or AppKit, which the package does not
+  import.
+- **Start:** the app starts playing once, at launch. The original app started
+  again every time its home screen appeared, also after the listener had
+  stopped it.
+- **Before the network is known:** the player waits for the first network
+  value before it plays, so that it never starts on cellular for a listener
+  who has turned cellular off.
 - **Icon and launch screen:** the icon is made from `Alaqsa.jpg`, and the
   launch screen shows `Alaqsa.jpg` centred.
 - **Bundle identifier:** `no.simenovrebo.alfajrfm`, signed automatically.
