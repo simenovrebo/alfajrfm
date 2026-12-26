@@ -11,8 +11,8 @@
 //#define stream11 @"http://live.vobradio.org:8000/live" //highquality
 //#define stream22 @"http://live.vobradio.org:8000/live24"
 
-#define stream11 @"http://live.atyaf.co:8008/;stream" //highquality
-#define stream22 @"http://s2.voscast.com:7716"
+#define stream11 @"https://live.atyaf.co/listen/shabab/stream" //highquality, MP3 128 kbit/s
+#define stream22 @"https://live.atyaf.co/listen/shabab/stream.aac" //AAC 96 kbit/s
 
 
 #define kNEWS_URL @"http://radio.alresalah.ps/m/"
