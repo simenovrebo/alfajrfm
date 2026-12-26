@@ -34,15 +34,19 @@ version 26.0 and later, following the Xcode template in `MAPPESTRUKTUR.md`.
 - **Live test:** `ALFAJR_LIVE=1 bin/test --filter playsTheLiveStream` plays
   the real stream. Without the variable the test is skipped, so the ordinary
   tests and CI need no network.
-- **News and Program:** the tabs stay and point at the old addresses
-  (`radio.alresalah.ps/m/` and `www.alfajrfm.com`) for now, although neither
-  answers as of 2026-12-26.
-- **Web pages:** News and Program use SwiftUI's own `WebView`. The pages are
-  plain HTTP, so `Info.plist` allows that in web views only
+- **News and Program:** the two tabs are hidden, as decided on 2026-12-26,
+  until the station has addresses that work. The old ones
+  (`radio.alresalah.ps/m/` and `www.alfajrfm.com`) do not answer, a tab that
+  only shows an error helps no one, and Apple's review rejects features that
+  do not work. The views (`NewsView`, `ProgramView`, `WebPageView`) and the
+  addresses in `StationLink` are kept: to bring the tabs back, give
+  `StationLink` the new addresses and add the two `Tab`s in `RootView`.
+- **Web pages:** News and Program use SwiftUI's own `WebView`. The old pages
+  are plain HTTP, so `Info.plist` allows that in web views only
   (`NSAllowsArbitraryLoadsInWebContent`). A page that cannot be loaded gives
   a message and a Try Again button.
-- **Tabs:** Home, News, Program, Social and More, the same on both platforms.
-  More holds About, and on iOS also Settings.
+- **Tabs:** Home, Social and More, the same on both platforms. More holds
+  About, and on iOS also Settings.
 - **Social:** the Twitter and Facebook links open in the browser, not in web
   views inside the app.
 - **Al Aqsa text:** the player screen shows it under the image, in all three
@@ -141,7 +145,8 @@ These need a device or a person, and were not checked during the rewrite:
 - Background audio and the lock screen controls on a real iPhone.
 - The stream changing when the network changes, and interruptions such as
   phone calls.
-- The screens behind taps: News, Program, Social, More, About and Settings
+- The screens behind taps: Social, More, About and Settings (and News and
+  Program, now hidden)
   were built and the app was run, but only the Home tab was looked at.
 - The launch screen, which passes too quickly to capture.
 - Installing the `.ipa` on a device.

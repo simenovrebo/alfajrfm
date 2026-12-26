@@ -5,9 +5,10 @@ iPadOS and macOS, version 26.0 and later.
 
 The app is made for blind listeners and is meant to be used with VoiceOver.
 It plays the station's live stream, also in the background, with the
-controls on the lock screen. It has the station's news and program pages,
-links to its social media, and settings for the stream quality and for
-playing on a cellular network. It is in English, Spanish and Arabic.
+controls on the lock screen. It has links to the station's social media, and
+settings for the stream quality and for playing on a cellular network. It is
+in English, Spanish and Arabic. The tabs for the station's news and program
+pages are hidden until the station has addresses for them that work.
 
 This repository is a fork of
 [voipworld/alfajrfm](https://github.com/voipworld/alfajrfm), whose

@@ -1,7 +1,7 @@
 import AlfajrFMKit
 import SwiftUI
 
-/// The app's root: one tab per section, the same on both platforms.
+/// The app's root: one tab per section that is shown, the same on both platforms.
 struct RootView: View {
 	@Environment(RadioPlayer.self) private var player
 
@@ -10,12 +10,9 @@ struct RootView: View {
 			Tab("Home", systemImage: "house") {
 				PlayerView()
 			}
-			Tab("News", systemImage: "newspaper") {
-				NewsView()
-			}
-			Tab("Program", systemImage: "calendar") {
-				ProgramView()
-			}
+			// News (NewsView) and Program (ProgramView) are left out: the station's addresses for them no longer
+			// answer, and a tab that only shows an error is worse than no tab. They go back here, between Home and
+			// Social, when StationLink has addresses that work.
 			Tab("Social", systemImage: "person.2") {
 				SocialView()
 			}
